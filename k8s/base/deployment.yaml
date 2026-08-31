@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: job-tracker
+  labels:
+    app: job-tracker
+spec:
+  # Pinned to 1 replica: the file-backed store (Phase 1/2 of the data layer
+  # roadmap) has no cross-pod coordination, and the PVC is ReadWriteOnce.
+  # This goes away once Phase 3 (MongoDB) lands -- see README.
+  replicas: 1
+  selector:
+    matchLabels:
+      app: job-tracker
+  template:
+    metadata:
+      labels:
+        app: job-tracker
+    spec:
+      containers:
+        - name: job-tracker
+          # Replace with your actual registry path before deploying anywhere
+          # but a local cluster that can load this image directly
+          # (e.g. `kind load docker-image job-tracker:local`).
+          image: job-tracker:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 4173
+              name: http
+          envFrom:
+            - configMapRef:
+                name: job-tracker-config
+          env:
+            - name: API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: job-tracker-secret
+                  key: api-token
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: job-tracker-data

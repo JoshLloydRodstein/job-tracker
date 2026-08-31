@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #12151a;
+    --panel: #1a1e26;
+    --panel-hover: #20242e;
+    --border: #2a2f3a;
+    --border-strong: #3a4150;
+    --text: #e8eaed;
+    --text-secondary: #9aa1ac;
+    --text-muted: #656b76;
+    --accent: #4dd8c4;
+    --accent-dim: #1f3a37;
+    --blue: #6e90ff;
+    --blue-dim: #1c2540;
+    --amber: #f2b84b;
+    --amber-dim: #3a2e15;
+    --green: #6fcf7f;
+    --green-dim: #1c3320;
+    --red: #f2665a;
+    --red-dim: #3a1d1a;
+    --gray-dim: #262a32;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    padding: 40px 24px 80px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  .page-header { margin-bottom: 28px; }
+  .page-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  .page-sub {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    margin: 24px 0;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    min-width: 84px;
+  }
+  .stat-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 9px 16px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--panel-hover); }
+  .btn-accent {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .btn-accent:hover { background: #24443f; }
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .btn-ghost:hover { color: var(--text); background: var(--gray-dim); }
+  select, input, textarea {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    color: var(--text);
+    padding: 8px 10px;
+    width: 100%;
+  }
+  input::placeholder, textarea::placeholder { color: var(--text-muted); }
+  select:focus, input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .form-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+    display: none;
+  }
+  .form-panel.open { display: block; }
+  .form-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 16px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field.span-2 { grid-column: span 2; }
+  .field label {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .field .err {
+    font-size: 12px;
+    color: var(--red);
+    display: none;
+  }
+  .field.invalid input { border-color: var(--red); }
+  .field.invalid .err { display: block; }
+  .form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .entries { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .company {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .role {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 1px;
+  }
+  .card-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .meta-row a { color: var(--text-muted); }
+  .meta-row a:hover { color: var(--accent); }
+  .pipeline {
+    display: flex;
+    align-items: center;
+    margin: 14px 0 4px;
+  }
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+  }
+  .stage-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--gray-dim);
+    border: 1px solid var(--border-strong);
+    z-index: 1;
+  }
+  .stage-dot.done { background: var(--accent); border-color: var(--accent); }
+  .stage-dot.current { background: var(--amber); border-color: var(--amber); }
+  .stage-line {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 100%;
+    height: 1px;
+    background: var(--border-strong);
+    z-index: 0;
+  }
+  .stage-line.done { background: var(--accent); }
+  .stage:last-child .stage-line { display: none; }
+  .stage-label {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .stage-label.active { color: var(--text-secondary); }
+  .terminal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin: 12px 0 4px;
+  }
+  .terminal-badge.rejected { background: var(--red-dim); color: var(--red); }
+  .terminal-badge.withdrawn { background: var(--gray-dim); color: var(--text-muted); }
+  .terminal-badge.offer { background: var(--green-dim); color: var(--green); }
+  .terminal-badge.prospective { background: var(--blue-dim); color: var(--blue); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    background: var(--blue-dim);
+    color: var(--blue);
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+  .notes {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-style: italic;
+    border-left: 2px solid var(--border-strong);
+    padding-left: 10px;
+  }
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+  }
+  select option { background: var(--bg); }
+</style>
+<body>
+<div class="wrap">
+
+  <div class="page-header">
+    <p class="page-title">Application log</p>
+    <p class="page-sub">// containerized, backed by the same store the MCP tools use</p>
+  </div>
+
+  <div class="stats-row" id="stats"></div>
+
+  <div class="toolbar">
+    <div></div>
+    <button class="btn btn-accent" id="toggleFormBtn">+ Add application</button>
+  </div>
+
+  <div class="form-panel" id="formPanel">
+    <p class="form-title" id="formTitle">Add application</p>
+    <div class="form-grid">
+      <div class="field" id="f-company">
+        <label>Company *</label>
+        <input type="text" id="company" placeholder="Anduril Industries">
+        <span class="err">Enter a company name</span>
+      </div>
+      <div class="field" id="f-role">
+        <label>Role *</label>
+        <input type="text" id="role" placeholder="Senior Software Engineer, Developer Platform">
+        <span class="err">Enter a role title</span>
+      </div>
+      <div class="field">
+        <label>Location</label>
+        <input type="text" id="location" placeholder="Costa Mesa, CA">
+      </div>
+      <div class="field">
+        <label>Source</label>
+        <select id="source">
+          <option>LinkedIn</option>
+          <option>Greenhouse</option>
+          <option>Indeed</option>
+          <option>ZipRecruiter</option>
+          <option>Dice</option>
+          <option>Company site</option>
+          <option>Referral</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Salary min (USD)</label>
+        <input type="number" id="salaryMin" placeholder="191000">
+      </div>
+      <div class="field">
+        <label>Salary max (USD)</label>
+        <input type="number" id="salaryMax" placeholder="253000">
+      </div>
+      <div class="field">
+        <label>Date applied</label>
+        <input type="date" id="dateApplied">
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select id="status">
+          <option value="prospective">Prospective</option>
+          <option value="applied">Applied</option>
+          <option value="screening">Screening</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+          <option value="withdrawn">Withdrawn</option>
+        </select>
+      </div>
+      <div class="field span-2">
+        <label>Job posting URL</label>
+        <input type="text" id="postingUrl" placeholder="https://...">
+      </div>
+      <div class="field span-2">
+        <label>Application confirmation URL</label>
+        <input type="text" id="applicationUrl" placeholder="https://...">
+      </div>
+      <div class="field span-2">
+        <label>Tags (comma-separated)</label>
+        <input type="text" id="tags" placeholder="Clearance required, Remote, Referral">
+      </div>
+      <div class="field span-2">
+        <label>Notes</label>
+        <textarea id="notes" rows="2" placeholder="Anything worth remembering about this one"></textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-accent" id="saveBtn">Save application</button>
+      <button class="btn" id="cancelBtn">Cancel</button>
+    </div>
+  </div>
+
+  <div class="entries" id="entries"></div>
+  <div class="empty" id="emptyState" style="display:none;">No applications logged yet. Add your first one above.</div>
+
+</div>
+
+
+<script>
+const STAGES = ['applied', 'screening', 'interview', 'offer'];
+const STAGE_LABELS = { applied: 'Applied', screening: 'Screening', interview: 'Interview', offer: 'Offer' };
+let entries = [];
+let editingId = null;
+
+const API = '/api/jobs';
+const API_TOKEN = '%%API_TOKEN%%';
+function authHeaders(extra = {}) {
+  const headers = { ...extra };
+  if (API_TOKEN) headers['Authorization'] = 'Bearer ' + API_TOKEN;
+  return headers;
+}
+
+async function loadEntries() {
+  try {
+    const res = await fetch(API, { headers: authHeaders() });
+    if (!res.ok) throw new Error('Failed to load jobs');
+    return await res.json();
+  } catch (e) {
+    console.error(e);
+    return [];
+  }
+}
+
+async function createEntry(data) {
+  const res = await fetch(API, {
+    method: 'POST',
+    headers: authHeaders({ 'Content-Type': 'application/json' }),
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error((await res.json()).error || 'Failed to create job');
+  return res.json();
+}
+
+async function patchEntry(id, data) {
+  const res = await fetch(API + '/' + encodeURIComponent(id), {
+    method: 'PUT',
+    headers: authHeaders({ 'Content-Type': 'application/json' }),
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error((await res.json()).error || 'Failed to update job');
+  return res.json();
+}
+
+async function removeEntry(id) {
+  const res = await fetch(API + '/' + encodeURIComponent(id), { method: 'DELETE', headers: authHeaders() });
+  if (!res.ok) throw new Error((await res.json()).error || 'Failed to delete job');
+  return res.json();
+}
+
+function fmtSalary(min, max) {
+  if (!min && !max) return null;
+  const fmt = n => '$' + Number(n).toLocaleString();
+  if (min && max) return fmt(min) + '\u2013' + fmt(max);
+  return fmt(min || max);
+}
+
+function fmtDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function renderStats() {
+  const counts = { prospective: 0, applied: 0, screening: 0, interview: 0, offer: 0, rejected: 0, withdrawn: 0 };
+  entries.forEach(e => { if (counts[e.status] !== undefined) counts[e.status]++; });
+  const order = [['prospective','Prospective'],['applied','Applied'],['screening','Screening'],['interview','Interview'],['offer','Offer'],['rejected','Rejected']];
+  document.getElementById('stats').innerHTML = order.map(([k, label]) =>
+    '<div class="stat-chip"><div class="stat-num">' + counts[k] + '</div><div class="stat-label">' + label + '</div></div>'
+  ).join('') + '<div class="stat-chip"><div class="stat-num">' + entries.length + '</div><div class="stat-label">Total</div></div>';
+}
+
+function renderPipeline(entry) {
+  if (entry.status === 'prospective') {
+    return '<div class="terminal-badge prospective">Prospective \u2014 not yet applied</div>';
+  }
+  if (entry.status === 'rejected') {
+    return '<div class="terminal-badge rejected">Rejected</div>';
+  }
+  if (entry.status === 'withdrawn') {
+    return '<div class="terminal-badge withdrawn">Withdrawn</div>';
+  }
+  const currentIdx = STAGES.indexOf(entry.status);
+  let html = '<div class="pipeline">';
+  STAGES.forEach((s, i) => {
+    const isDone = i < currentIdx;
+    const isCurrent = i === currentIdx;
+    html += '<div class="stage">';
+    html += '<div class="stage-line' + (isDone ? ' done' : '') + '"></div>';
+    html += '<div class="stage-dot' + (isDone ? ' done' : isCurrent ? ' current' : '') + '"></div>';
+    html += '<div class="stage-label' + (isDone || isCurrent ? ' active' : '') + '">' + STAGE_LABELS[s] + '</div>';
+    html += '</div>';
+  });
+  html += '</div>';
+  if (entry.status === 'offer') {
+    html += '<div class="terminal-badge offer">Offer received</div>';
+  }
+  return html;
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str == null ? '' : str;
+  return div.innerHTML;
+}
+
+function renderEntries() {
+  const sorted = [...entries].sort((a, b) => {
+    if (a.status === 'prospective' && b.status !== 'prospective') return -1;
+    if (b.status === 'prospective' && a.status !== 'prospective') return 1;
+    return (b.dateApplied || '').localeCompare(a.dateApplied || '');
+  });
+  const container = document.getElementById('entries');
+  document.getElementById('emptyState').style.display = sorted.length ? 'none' : 'block';
+  container.innerHTML = sorted.map(e => {
+    const salary = fmtSalary(e.salaryMin, e.salaryMax);
+    const metaParts = [];
+    if (e.location) metaParts.push(e.location);
+    if (salary) metaParts.push(salary);
+    if (e.source) metaParts.push(e.source);
+    if (e.dateApplied) metaParts.push('Applied ' + fmtDate(e.dateApplied));
+    const links = [];
+    if (e.postingUrl) links.push('<a href="' + e.postingUrl + '" target="_blank" rel="noopener">View posting</a>');
+    if (e.applicationUrl) links.push('<a href="' + e.applicationUrl + '" target="_blank" rel="noopener">View confirmation</a>');
+    return '<div class="card">' +
+      '<div class="card-top">' +
+        '<div><div class="company">' + escapeHtml(e.company) + '</div><div class="role">' + escapeHtml(e.role) + '</div></div>' +
+        '<div class="card-actions">' +
+          '<button class="btn btn-ghost" onclick="editEntry(\'' + e.id + '\')">Edit</button>' +
+          '<button class="btn btn-ghost" onclick="deleteEntryUI(\'' + e.id + '\')">Delete</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="meta-row">' + metaParts.map(m => '<span>' + escapeHtml(m) + '</span>').join('') + links.map(l => '<span>' + l + '</span>').join('') + '</div>' +
+      renderPipeline(e) +
+      (e.tags && e.tags.length ? '<div class="tags">' + e.tags.map(t => '<span class="tag">' + escapeHtml(t) + '</span>').join('') + '</div>' : '') +
+      (e.notes ? '<div class="notes">' + escapeHtml(e.notes) + '</div>' : '') +
+    '</div>';
+  }).join('');
+}
+
+function clearForm() {
+  ['company','role','location','postingUrl','applicationUrl','tags','notes'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('salaryMin').value = '';
+  document.getElementById('salaryMax').value = '';
+  document.getElementById('source').value = 'LinkedIn';
+  document.getElementById('status').value = 'applied';
+  document.getElementById('dateApplied').value = new Date().toISOString().slice(0, 10);
+  document.getElementById('f-company').classList.remove('invalid');
+  document.getElementById('f-role').classList.remove('invalid');
+}
+
+function openForm(title) {
+  document.getElementById('formTitle').textContent = title;
+  document.getElementById('formPanel').classList.add('open');
+}
+
+function closeForm() {
+  document.getElementById('formPanel').classList.remove('open');
+  editingId = null;
+  clearForm();
+}
+
+document.getElementById('toggleFormBtn').onclick = () => {
+  editingId = null;
+  clearForm();
+  openForm('Add application');
+};
+
+document.getElementById('cancelBtn').onclick = closeForm;
+
+document.getElementById('saveBtn').onclick = async () => {
+  const company = document.getElementById('company').value.trim();
+  const role = document.getElementById('role').value.trim();
+  let valid = true;
+  if (!company) { document.getElementById('f-company').classList.add('invalid'); valid = false; }
+  else document.getElementById('f-company').classList.remove('invalid');
+  if (!role) { document.getElementById('f-role').classList.add('invalid'); valid = false; }
+  else document.getElementById('f-role').classList.remove('invalid');
+  if (!valid) return;
+
+  const data = {
+    company,
+    role,
+    location: document.getElementById('location').value.trim(),
+    source: document.getElementById('source').value,
+    salaryMin: document.getElementById('salaryMin').value ? Number(document.getElementById('salaryMin').value) : null,
+    salaryMax: document.getElementById('salaryMax').value ? Number(document.getElementById('salaryMax').value) : null,
+    dateApplied: document.getElementById('dateApplied').value,
+    status: document.getElementById('status').value,
+    postingUrl: document.getElementById('postingUrl').value.trim(),
+    applicationUrl: document.getElementById('applicationUrl').value.trim(),
+    tags: document.getElementById('tags').value.split(',').map(t => t.trim()).filter(Boolean),
+    notes: document.getElementById('notes').value.trim()
+  };
+
+  try {
+    if (editingId) {
+      await patchEntry(editingId, data);
+    } else {
+      await createEntry(data);
+    }
+    entries = await loadEntries();
+    renderStats();
+    renderEntries();
+    closeForm();
+  } catch (e) {
+    alert(e.message);
+  }
+};
+
+window.editEntry = function(id) {
+  const e = entries.find(x => x.id === id);
+  if (!e) return;
+  editingId = id;
+  document.getElementById('company').value = e.company || '';
+  document.getElementById('role').value = e.role || '';
+  document.getElementById('location').value = e.location || '';
+  document.getElementById('source').value = e.source || 'LinkedIn';
+  document.getElementById('salaryMin').value = e.salaryMin || '';
+  document.getElementById('salaryMax').value = e.salaryMax || '';
+  document.getElementById('dateApplied').value = e.dateApplied || '';
+  document.getElementById('status').value = e.status || 'applied';
+  document.getElementById('postingUrl').value = e.postingUrl || '';
+  document.getElementById('applicationUrl').value = e.applicationUrl || '';
+  document.getElementById('tags').value = (e.tags || []).join(', ');
+  document.getElementById('notes').value = e.notes || '';
+  openForm('Edit application');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.deleteEntryUI = async function(id) {
+  try {
+    await removeEntry(id);
+    entries = await loadEntries();
+    renderStats();
+    renderEntries();
+  } catch (e) {
+    alert(e.message);
+  }
+};
+
+async function init() {
+  entries = await loadEntries();
+  renderStats();
+  renderEntries();
+}
+
+document.getElementById('dateApplied').value = new Date().toISOString().slice(0, 10);
+init();
+
+// Live-refresh: pick up changes made via Claude/MCP without a manual reload.
+setInterval(async () => {
+  if (document.getElementById('formPanel').classList.contains('open')) return; // don't yank the form while editing
+  const fresh = await loadEntries();
+  if (JSON.stringify(fresh) !== JSON.stringify(entries)) {
+    entries = fresh;
+    renderStats();
+    renderEntries();
+  }
+}, 4000);
+</script>
+</body>
+</html>

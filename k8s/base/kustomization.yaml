@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - deployment.yaml
+  - service.yaml
+  - configmap.yaml
+  - pvc.yaml
+
+# Placeholder only -- REPLACE before applying anywhere but a throwaway local
+# cluster. Two ways to do this properly:
+#
+#   1. kubectl create secret generic job-tracker-secret \
+#        --from-literal=api-token='some-long-random-value' \
+#        --dry-run=client -o yaml > k8s/overlays/<env>/secret.yaml
+#      then add secret.yaml to that overlay's resources and remove this
+#      generator from base (or let the overlay's version win via a
+#      strategic merge -- Kustomize allows either).
+#
+#   2. Use a secrets manager integration (Sealed Secrets, External Secrets
+#      Operator, SOPS, etc.) instead of a plain Secret at all -- the right
+#      call for a real production cluster, out of scope for this repo's v1.
+secretGenerator:
+  - name: job-tracker-secret
+    literals:
+      - api-token=CHANGE-ME-BEFORE-DEPLOYING
+    options:
+      disableNameSuffixHash: true

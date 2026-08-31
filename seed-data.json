@@ -1,0 +1,391 @@
+[
+  {
+    "id": "job_seed_1",
+    "company": "Anduril Industries",
+    "role": "Senior Software Engineer, Developer Platform",
+    "location": "Costa Mesa, CA",
+    "source": "Greenhouse",
+    "salaryMin": 191000,
+    "salaryMax": 253000,
+    "dateApplied": "2026-08-28",
+    "status": "applied",
+    "postingUrl": "https://boards.greenhouse.io/andurilindustries/jobs/5185886007?gh_jid=5185886007",
+    "applicationUrl": "https://job-boards.greenhouse.io/andurilindustries/jobs/5185886007/confirmation",
+    "tags": [
+      "Clearance required"
+    ],
+    "notes": "Also cross-posted on LinkedIn (job 4440387437)."
+  },
+  {
+    "id": "job_seed_2",
+    "company": "Snowflake",
+    "role": "Senior Software Engineer, Apps and Experiences Platform",
+    "location": "",
+    "source": "LinkedIn",
+    "salaryMin": null,
+    "salaryMax": null,
+    "dateApplied": "2026-08-28",
+    "status": "applied",
+    "postingUrl": "https://jobs.ashbyhq.com/snowflake/1f6848bd-6899-4b11-b530-30de2865f314/application",
+    "applicationUrl": "https://www.linkedin.com/jobs/view/4443055534/",
+    "tags": [],
+    "notes": "Salary range not published on the listing — Snowflake SWE comp varies widely by level (check careers.snowflake.com or Levels.fyi before interviewing)."
+  },
+  {
+    "id": "job_seed_3",
+    "company": "ACI Worldwide",
+    "role": "Sr Cloud Engineer",
+    "location": "",
+    "source": "Other",
+    "salaryMin": null,
+    "salaryMax": null,
+    "dateApplied": "2026-08-28",
+    "status": "applied",
+    "postingUrl": "https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/19161",
+    "applicationUrl": "https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/my-profile",
+    "tags": [
+      "Payments industry"
+    ],
+    "notes": "Role covers multi-cloud/hybrid architecture, cloud cost optimization, CI/CD for large-scale infra, and security posture ownership. Location and salary not listed — verify before applying."
+  },
+  {
+    "id": "job_seed_4",
+    "company": "RevenueCat",
+    "role": "Senior DevEx Engineer",
+    "location": "Remote — APAC, Americas (EST only), or EMEA",
+    "source": "LinkedIn",
+    "salaryMin": 230000,
+    "salaryMax": null,
+    "dateApplied": "2026-08-28",
+    "status": "applied",
+    "postingUrl": "https://jobs.ashbyhq.com/revenuecat/4f224392-9e03-4597-a523-f129c61df93b/application",
+    "applicationUrl": "https://www.linkedin.com/jobs/view/4444226541/",
+    "tags": [
+      "Remote",
+      "Time zone check needed"
+    ],
+    "notes": "Posting restricts Americas hires to EST only — Laguna Niguel is Pacific, so double-check eligibility. Fully remote, $230K + equity. Custom application questions answered re: DevEx philosophy, AI tooling, and error budgets."
+  },
+  {
+    "id": "job_seed_5",
+    "company": "Primer",
+    "role": "Senior DevEx Engineer - Infrastructure",
+    "location": "Remote (globally distributed)",
+    "source": "LinkedIn",
+    "salaryMin": null,
+    "salaryMax": null,
+    "dateApplied": "",
+    "status": "prospective",
+    "postingUrl": "https://jobs.ashbyhq.com/primer.io/fff14e2f-8335-461e-8b09-532a5371b579/application",
+    "applicationUrl": "",
+    "tags": [
+      "Remote",
+      "MCP/agent tooling focus"
+    ],
+    "notes": "Owns Primer's internal dev platform (CI/CD, deployment, ephemeral environments) plus the \"human-AI development loop\" — explicitly wants MCP/agent integration experience. Strong overlap with current skill set. No published salary; Primer.io is a payments infra scaleup, ~$100M Series C."
+  },
+  {
+    "id": "job_seed_6",
+    "company": "Autodesk",
+    "role": "Senior Platform Engineer",
+    "location": "",
+    "source": "Company site",
+    "salaryMin": null,
+    "salaryMax": null,
+    "dateApplied": "2026-08-27",
+    "status": "screening",
+    "postingUrl": "",
+    "applicationUrl": "https://autodesk.wd1.myworkdayjobs.com/en-US/Ext/userHome",
+    "tags": [
+      "Job req 26WD95189"
+    ],
+    "notes": "Applied via Workday. Status shown as \"Under Review\" as of Aug 27, 2026. Location and salary not confirmed — couldn't find the exact req online to verify."
+  },
+  {
+    "id": "job_seed_7",
+    "company": "Baseten",
+    "role": "Cloud Platform Engineer",
+    "location": "Hybrid — United States (+2 other locations)",
+    "source": "Other",
+    "salaryMin": 165000,
+    "salaryMax": 330000,
+    "dateApplied": "2026-08-28",
+    "status": "applied",
+    "postingUrl": "https://jobs.ashbyhq.com/baseten/916e9d62-492a-4562-971f-3e97e3868392/application",
+    "applicationUrl": "",
+    "tags": [
+      "Hybrid",
+      "AI infra"
+    ],
+    "notes": "Baseten builds inference infrastructure for AI companies (Cursor, Notion, Abridge among customers), well-funded late-stage startup. Strong comp band well above target. Confirm exact hybrid location before applying. Confirmed applied via email scan."
+  },
+  {
+    "id": "job_seed_8",
+    "company": "Chartis",
+    "role": "Senior Platform Engineer",
+    "location": "United States",
+    "source": "LinkedIn",
+    "salaryMin": null,
+    "salaryMax": null,
+    "dateApplied": "2026-08-28",
+    "status": "applied",
+    "postingUrl": "https://www.linkedin.com/jobs/view/4417730528/",
+    "applicationUrl": "https://www.chartis.com/jobs-chartis?ashby_jid=af20d621-058c-4e11-af80-40fadbf98a1e",
+    "tags": [
+      "Healthcare consulting"
+    ],
+    "notes": "Chartis is a healthcare strategy/management consulting firm — different industry than your other saved roles, worth confirming it's the right fit before applying. No published salary. Listing shows 100+ applicants already. Confirmed applied via email scan."
+  },
+  {
+    "id": "job_seed_9",
+    "company": "Allstate",
+    "role": "Cloud Automation Engineer",
+    "location": "Remote",
+    "source": "LinkedIn",
+    "salaryMin": 98100,
+    "salaryMax": 167850,
+    "dateApplied": "2026-08-28",
+    "status": "applied",
+    "postingUrl": "https://www.linkedin.com/jobs/view/4452759068/",
+    "applicationUrl": "https://www.linkedin.com/jobs/view/4452759068/",
+    "tags": [
+      "Remote",
+      "Below salary target"
+    ],
+    "notes": "Published range ($98.1K–$167.85K) tops out below your $183K floor — worth factoring into any offer negotiation. Cloud provisioning/automation role within Allstate's Infrastructure Services org."
+  },
+  {
+    "id": "job_seed_10",
+    "company": "Alumni Founders",
+    "role": "Senior Platform Engineer (DevX)",
+    "location": "",
+    "source": "LinkedIn",
+    "salaryMin": null,
+    "salaryMax": null,
+    "dateApplied": "2026-08-28",
+    "status": "applied",
+    "postingUrl": "https://www.linkedin.com/jobs/view/4458068053/",
+    "applicationUrl": "https://www.linkedin.com/jobs/view/4458068053/",
+    "tags": [
+      "Verify employer"
+    ],
+    "notes": "\"Alumni Founders\" appears to be a hiring platform/talent network rather than a typical standalone operating company — couldn't confirm the actual employer, location, or salary via search. Worth verifying who you'd actually be working for before moving further in the process."
+  },
+  {
+    "id": "job_seed_11",
+    "company": "Ingram Micro",
+    "role": "Sr DevOps Engineer - Lead",
+    "location": "Irvine, CA (Hybrid — a few days remote per week)",
+    "source": "LinkedIn",
+    "salaryMin": 112000,
+    "salaryMax": 191000,
+    "dateApplied": "2026-08-28",
+    "status": "applied",
+    "postingUrl": "https://www.linkedin.com/jobs/view/4452736015/",
+    "applicationUrl": "https://www.linkedin.com/jobs/view/4452736015/",
+    "tags": [
+      "Hybrid",
+      "SoCal local"
+    ],
+    "notes": "Irvine HQ is a short commute from Laguna Niguel — good fit for hybrid preference. Only the top of the range ($191K) clears your $183K floor. Fortune 500 tech/supply-chain distributor; role covers Terraform/IaC and CI/CD pipeline ownership."
+  },
+  {
+    "id": "job_seed_12",
+    "company": "Harness",
+    "role": "Senior Solutions/Implementation Architect",
+    "location": "US (remote likely)",
+    "source": "LinkedIn",
+    "salaryMin": null,
+    "salaryMax": null,
+    "dateApplied": "2026-08-28",
+    "status": "screening",
+    "postingUrl": "",
+    "applicationUrl": "https://calendly.com/greg-y-harness/30min",
+    "tags": [
+      "Inbound recruiter",
+      "Call scheduled Aug 31"
+    ],
+    "notes": "Inbound outreach from Greg Yankun (Talent Acquisition, Harness) via LinkedIn — no formal application filed, went straight to scheduling. Call booked for 12:30–1:00pm, Monday Aug 31, 2026. Role is customer-facing: end-to-end onboarding, SME knowledge sharing, architecture/infra guidance, and adoption — more implementation/customer-facing than your other saved roles, worth weighing that trade-off. Harness is a CI/CD and DevOps platform company."
+  },
+  {
+    "id": "job_seed_13",
+    "company": "AVEVA",
+    "role": "Senior Cloud Operation Developer",
+    "location": "Lake Forest, CA (Hybrid — 3 days/week in office)",
+    "source": "LinkedIn",
+    "salaryMin": 99100,
+    "salaryMax": 214200,
+    "dateApplied": "2026-08-30",
+    "status": "applied",
+    "postingUrl": "https://aveva.wd3.myworkdayjobs.com/AVEVA_careers/job/Lake-Forest-California-United-States-of-America/Senior-Cloud-Operation-Developer_R013477",
+    "applicationUrl": "https://aveva.wd3.myworkdayjobs.com/AVEVA_careers/job/Lake-Forest-California-United-States-of-America/Senior-Cloud-Operation-Developer_R013477",
+    "tags": [
+      "Hybrid",
+      "SoCal local",
+      "Azure gap to address"
+    ],
+    "notes": "Very close commute — Lake Forest is ~15-20 min from Laguna Niguel. Wide salary band ($99.1K–$214.2K), so leveling matters a lot; only the top end clears your $183K target. Wants Azure specifically (AWS noted as equivalent) — your deep experience is AWS/GCP, worth addressing directly if it comes up. Global Cloud DevOps team, 24x7 on-call rota. Industrial software company (energy, infrastructure, chemicals, minerals). Date corrected to Aug 30 per email scan."
+  },
+  {
+    "id": "job_seed_14",
+    "company": "Salesforce",
+    "role": "Senior / Lead / Principal Software Engineer - Foundations Team (Infrastructure/Platform)",
+    "location": "California — Remote",
+    "source": "LinkedIn",
+    "salaryMin": 117200,
+    "salaryMax": 313700,
+    "dateApplied": "2026-08-30",
+    "status": "applied",
+    "postingUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---Remote/Senior---Lead---Principal-Software-Engineer---Foundations-Team--Infrastructure-Platform-_JR343618",
+    "applicationUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---Remote/Senior---Lead---Principal-Software-Engineer---Foundations-Team--Infrastructure-Platform-_JR343618",
+    "tags": [
+      "Remote",
+      "Strong fit",
+      "Combined level req"
+    ],
+    "notes": "Excellent technical match — Terraform depth is a standout differentiator, AI-assisted dev (Cursor/Claude) explicitly wanted. Gap: they want DataDog/Prometheus/Grafana/ELK, you have NewRelic — frame as transferable if it comes up. Combined Senior/Lead/Principal req, so leveling (not the headline salary) will determine actual offer — likely Senior or Lead given experience. Fully remote, no location friction. Date corrected to Aug 30 per email scan."
+  },
+  {
+    "id": "job_seed_15",
+    "company": "Arena Club",
+    "role": "Senior DevOps Engineer",
+    "location": "",
+    "source": "Other",
+    "salaryMin": null,
+    "salaryMax": null,
+    "dateApplied": "2026-08-30",
+    "status": "applied",
+    "postingUrl": "",
+    "applicationUrl": "",
+    "tags": [
+      "Found via email scan"
+    ],
+    "notes": "Application confirmed via email Aug 30, 2026. Location and salary not available — add details if you recall them."
+  },
+  {
+    "id": "job_seed_16",
+    "company": "Altruist",
+    "role": "Senior Software Engineer, Cloud Infrastructure",
+    "location": "Culver City, CA (HQ) — confirm remote/hybrid policy",
+    "source": "Other",
+    "salaryMin": null,
+    "salaryMax": null,
+    "dateApplied": "2026-08-30",
+    "status": "applied",
+    "postingUrl": "https://altruist.com/join-altruist/?gh_jid=5817906004",
+    "applicationUrl": "https://altruist.com/join-altruist/?gh_jid=5817906004",
+    "tags": [
+      "Fintech",
+      "Found via email scan"
+    ],
+    "notes": "Role title confirmed via application confirmation email (previously unknown). Altruist builds custody/brokerage/portfolio infrastructure for financial advisors. HQ in Culver City, CA — confirm actual work location/policy."
+  },
+  {
+    "id": "job_seed_17",
+    "company": "Pair Team",
+    "role": "Senior Software Engineer, Product (title approximate)",
+    "location": "Remote (US)",
+    "source": "Other",
+    "salaryMin": 165000,
+    "salaryMax": 220000,
+    "dateApplied": "2026-08-30",
+    "status": "applied",
+    "postingUrl": "",
+    "applicationUrl": "",
+    "tags": [
+      "Healthcare/Medicaid",
+      "Found via email scan"
+    ],
+    "notes": "Confirmation email didn't include exact role title — salary range is from Pair Team's public postings for their Senior Software Engineer - Product role, not confirmed for your specific application. Pair Team is a tech-enabled Medicaid care management company (YC-backed)."
+  },
+  {
+    "id": "job_seed_18",
+    "company": "Xora Innovation",
+    "role": "Senior Platform Engineer, Cloud (Xora Portfolio Company)",
+    "location": "",
+    "source": "Other",
+    "salaryMin": null,
+    "salaryMax": null,
+    "dateApplied": "2026-08-30",
+    "status": "applied",
+    "postingUrl": "",
+    "applicationUrl": "",
+    "tags": [
+      "Stealth startup",
+      "Found via email scan"
+    ],
+    "notes": "Xora Innovation is an early-stage deep-tech company operating in stealth, building an AI/computational-modeling platform for R&D workflows. No salary or location confirmed — add if you recall."
+  },
+  {
+    "id": "job_seed_19",
+    "company": "Scanner",
+    "role": "Senior DevOps Engineer",
+    "location": "",
+    "source": "Other",
+    "salaryMin": null,
+    "salaryMax": null,
+    "dateApplied": "2026-08-30",
+    "status": "applied",
+    "postingUrl": "",
+    "applicationUrl": "",
+    "tags": [
+      "Found via email scan"
+    ],
+    "notes": "Application confirmed via email Aug 30, 2026, plus a self-sent confirmation email. Location and salary not available."
+  },
+  {
+    "id": "job_seed_20",
+    "company": "Unknown — needs identification",
+    "role": "Senior Platform Engineer",
+    "location": "",
+    "source": "Other",
+    "salaryMin": null,
+    "salaryMax": null,
+    "dateApplied": "2026-08-30",
+    "status": "applied",
+    "postingUrl": "",
+    "applicationUrl": "",
+    "tags": [
+      "NEEDS IDENTIFICATION"
+    ],
+    "notes": "Fully generic Greenhouse confirmation email with zero company branding — could not identify which company this is for. Sent 8:05pm Aug 30, 2026. Possibly the LinkedIn job (4459048501) mentioned earlier that was never identified. Edit this card once you know which company it is."
+  },
+  {
+    "id": "job_seed_21",
+    "company": "Vast",
+    "role": "Staff DevOps Engineer",
+    "location": "Long Beach, CA (On-site)",
+    "source": "LinkedIn",
+    "salaryMin": 188600,
+    "salaryMax": 267700,
+    "dateApplied": "2026-08-30",
+    "status": "applied",
+    "postingUrl": "",
+    "applicationUrl": "",
+    "tags": [
+      "On-site",
+      "Export control — US person required",
+      "Strong Terraform fit"
+    ],
+    "notes": "Space station/infrastructure company (Long Beach HQ, 1000+ employees, $1B+ raised). Requires U.S. person status for export control compliance. Staff-level band ($188.6K–$267.7K) clears your $183K target if leveled at Staff; Senior band ($159K–$226.98K) may not. On-site role, ~35-45 min from Laguna Niguel. Gaps to note: deep hands-on K8s cluster admin, TB/kHz-scale telemetry data, Prometheus/Grafana/ELK observability (you have NewRelic), SAST/SCA security scanning."
+  },
+  {
+    "id": "job_seed_22",
+    "company": "Fieldpiece Instruments",
+    "role": "Senior Cloud and DevOps Engineer",
+    "location": "Orange, CA or Kamas, UT (unclear which — company has listings in both)",
+    "source": "Other",
+    "salaryMin": 87000,
+    "salaryMax": 134000,
+    "dateApplied": "2026-08-30",
+    "status": "applied",
+    "postingUrl": "",
+    "applicationUrl": "",
+    "tags": [
+      "Below salary target",
+      "Location unconfirmed",
+      "Found via email scan"
+    ],
+    "notes": "Applied via Paycom (their applicant tracking system). Glassdoor estimate for this exact title is $87K–$134K — well below your $183K floor, though this is an estimate, not an employer-confirmed range. Confirm which office (Orange, CA vs Kamas, UT) the role is actually for."
+  }
+]

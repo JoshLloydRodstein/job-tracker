@@ -1,0 +1,26 @@
+services:
+  job-tracker:
+    build: .
+    ports:
+      - "4173:4173"
+    environment:
+      # Leave API_TOKEN unset for local dev (auth is skipped, with a warning
+      # logged). Set it here -- or better, in a local .env file that's
+      # gitignored -- before running this anywhere reachable beyond your own
+      # machine.
+      - PORT=4173
+      - HOST=0.0.0.0
+      - JOB_STORE_TYPE=file
+      - JOB_TRACKER_DATA_PATH=/app/data/jobs.json
+      # - API_TOKEN=change-me
+    volumes:
+      - job-tracker-data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4173/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  job-tracker-data:

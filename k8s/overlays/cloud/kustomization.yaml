@@ -1,0 +1,41 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+# What this overlay does NOT set up (deliberately out of scope for v1 --
+# see README "What's intentionally left out"):
+#   - Ingress / TLS termination. Access via `kubectl port-forward` or a
+#     manually-created Ingress/Gateway resource for your specific cluster
+#     and DNS setup.
+#   - A real image registry reference -- update the image in a patch below
+#     (or here) to point at your actual registry
+#     (e.g. ghcr.io/<you>/job-tracker:<tag>) once your CI pipeline pushes one.
+#   - The Secret's real value -- see base/kustomization.yaml's comment.
+
+patches:
+  - target:
+      kind: Deployment
+      name: job-tracker
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources
+        value:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+
+  - target:
+      kind: PersistentVolumeClaim
+      name: job-tracker-data
+    patch: |-
+      - op: add
+        path: /spec/storageClassName
+        value: standard
+      # ^ Replace "standard" with your cluster's actual StorageClass name
+      # (e.g. "gp3" on EKS, "premium-rwo" on GKE). Run `kubectl get sc` on
+      # your target cluster to see what's available.

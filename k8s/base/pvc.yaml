@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: job-tracker-data
+spec:
+  # ReadWriteOnce because the file store has no cross-pod locking -- this is
+  # a deliberate limitation of Phase 1/2 (see README "Known limitations").
+  # It's also why the Deployment below is pinned to replicas: 1.
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      # The data is a single JSON file of job applications -- genuinely tiny.
+      # Sized generously anyway since PVC resizing later is more friction
+      # than it's worth for a few extra megabytes.
+      storage: 100Mi

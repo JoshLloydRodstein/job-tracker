@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: job-tracker-config
+data:
+  PORT: "4173"
+  HOST: "0.0.0.0"
+  JOB_STORE_TYPE: "file"
+  JOB_TRACKER_DATA_PATH: "/app/data/jobs.json"

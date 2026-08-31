@@ -1,0 +1,17 @@
+{
+  "name": "job-tracker",
+  "version": "2.0.0",
+  "description": "Job application tracker: web UI, REST API, and MCP server in one container",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "zod": "^4.5.4"
+  }
+}
